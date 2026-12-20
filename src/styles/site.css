@@ -620,6 +620,10 @@ main {
   display: none;
 }
 
+.detail summary::marker {
+  content: "";
+}
+
 .detail summary::before {
   content: "+";
   display: inline-block;
@@ -1313,7 +1317,7 @@ main {
   }
 
   .masthead__meta {
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     letter-spacing: 0.14em;
   }
 
@@ -1436,7 +1440,6 @@ main {
   .compose,
   .copy,
   .theme,
-  .masthead__links,
   .colophon {
     display: none !important;
   }
@@ -1447,12 +1450,15 @@ main {
     padding: 0;
   }
 
-  .section,
   .project,
   .record__row,
   .certs__row,
   .degree {
     break-inside: avoid;
+  }
+
+  .section__head {
+    break-after: avoid;
   }
 
   .section {
