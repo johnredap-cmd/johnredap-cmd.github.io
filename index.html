@@ -1,53 +1,59 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="paper">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
 
-    <title>John Reda Milad — Backend Developer</title>
+    <title>John Reda Milad / Aspiring Backend Developer</title>
     <meta
       name="description"
-      content="John Reda Milad is an Information Systems student at Port Said University focused on backend engineering with C++, PHP, SQL and the .NET ecosystem."
+      content="John Reda Milad is an Information Systems student at Port Said University working in C++, PHP and SQL, and learning C# and .NET for backend engineering."
     />
     <meta name="author" content="John Reda Milad" />
     <link rel="canonical" href="https://johnredap-cmd.github.io/" />
     <meta name="robots" content="index, follow" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="John Reda Milad" />
     <meta property="og:url" content="https://johnredap-cmd.github.io/" />
-    <meta property="og:title" content="John Reda Milad — Backend Developer" />
+    <meta property="og:title" content="John Reda Milad / Aspiring Backend Developer" />
     <meta
       property="og:description"
-      content="Building backend systems, one project at a time. Information Systems student at Port Said University working in C++, PHP, SQL and .NET."
+      content="Information Systems student at Port Said University. Backend work in C++, PHP and MySQL, currently learning C#, .NET and ASP.NET Core."
     />
     <meta property="og:image" content="https://johnredap-cmd.github.io/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="John Reda Milad — Building backend systems, one project at a time." />
+    <meta property="og:image:alt" content="John Reda Milad, Aspiring Backend Developer. Giza, Egypt." />
     <meta property="og:locale" content="en_US" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="John Reda Milad — Backend Developer" />
+    <meta name="twitter:title" content="John Reda Milad / Aspiring Backend Developer" />
     <meta
       name="twitter:description"
-      content="Building backend systems, one project at a time. Information Systems student at Port Said University working in C++, PHP, SQL and .NET."
+      content="Information Systems student at Port Said University. Backend work in C++, PHP and MySQL, currently learning C#, .NET and ASP.NET Core."
     />
     <meta name="twitter:image" content="https://johnredap-cmd.github.io/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/Archivo-normal-100_900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Newsreader-normal-200_800.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script>
+      // Resolve the theme before first paint so the page never flashes.
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'ink' || stored === 'paper') {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <script type="application/ld+json">
       {
@@ -56,36 +62,446 @@
         "name": "John Reda Milad",
         "url": "https://johnredap-cmd.github.io/",
         "email": "mailto:johnredap@gmail.com",
-        "jobTitle": "Backend Developer",
-        "description": "Information Systems student at Port Said University focused on backend development with C++, PHP, SQL and the .NET ecosystem.",
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Port Said University"
-        },
-        "knowsAbout": ["C++", "PHP", "SQL", "MySQL", "JavaScript", "C#", ".NET", "Software Architecture"],
-        "sameAs": [
-          "https://github.com/johnredap-cmd",
-          "https://www.linkedin.com/in/johnreda13/"
-        ]
+        "jobTitle": "Aspiring Backend Developer",
+        "description": "Information Systems student at Port Said University working in C++, PHP and MySQL, learning C#, .NET and ASP.NET Core.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Giza", "addressCountry": "EG" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Port Said University" },
+        "knowsAbout": ["C++", "PHP", "SQL", "MySQL", "JavaScript", "C#", ".NET", "ASP.NET Core"],
+        "sameAs": ["https://github.com/johnredap-cmd", "https://www.linkedin.com/in/johnreda13/"]
       }
-    </script>
-
-    <script>
-      // Apply the stored theme before first paint so there is no flash.
-      (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var dark = stored ? stored === 'dark' : true;
-          document.documentElement.classList.toggle('dark', dark);
-          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-        }
-      })();
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+    <div class="doc">
+      <header class="rail">
+        <div class="rail__head">
+          <p class="rail__label">Index</p>
+          <nav class="index" aria-label="Sections">
+            <ol>
+              <li><a href="#profile"><span class="index__num">01</span>Profile</a></li>
+              <li><a href="#practice"><span class="index__num">02</span>Practice</a></li>
+              <li><a href="#projects"><span class="index__num">03</span>Projects</a></li>
+              <li><a href="#experience"><span class="index__num">04</span>Experience</a></li>
+              <li><a href="#education"><span class="index__num">05</span>Education</a></li>
+              <li><a href="#contact"><span class="index__num">06</span>Contact</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="rail__foot">
+          <a class="rail__link" href="mailto:johnredap@gmail.com">johnredap@gmail.com</a>
+          <a class="rail__link" href="/John_Reda_Milad_CV.pdf" download>Curriculum vitae <span aria-hidden="true">↓</span></a>
+          <button class="theme" type="button" data-theme-toggle aria-pressed="false">
+            <span aria-hidden="true" class="theme__mark"></span>
+            <span data-theme-label>Ink</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="masthead" id="top" aria-labelledby="name">
+          <div class="masthead__meta">
+            <p>Portfolio</p>
+            <p>Giza, Egypt</p>
+            <p>2026</p>
+          </div>
+
+          <div class="masthead__plate">
+            <h1 class="name" id="name">John Reda<span class="name__line">Milad</span></h1>
+            <p class="role"><span>Aspiring</span> <span>Backend</span> <span>Developer</span></p>
+          </div>
+
+          <div class="masthead__body">
+            <p class="standfirst">
+              I'm John Reda Milad, an Information Systems student at Port Said University with a passion
+              for software development and backend engineering.
+            </p>
+
+            <dl class="facts">
+              <div><dt>Based</dt><dd>Giza, Egypt</dd></div>
+              <div><dt>Studying</dt><dd>MTIS, Port Said University</dd></div>
+              <div><dt>Expected</dt><dd>2027</dd></div>
+              <div><dt>Focus</dt><dd>Backend engineering</dd></div>
+              <div><dt>Learning</dt><dd>C# and .NET</dd></div>
+            </dl>
+          </div>
+
+          <ul class="masthead__links">
+            <li><a href="mailto:johnredap@gmail.com">Email</a></li>
+            <li><a href="/John_Reda_Milad_CV.pdf" download>CV, PDF</a></li>
+            <li><a href="https://github.com/johnredap-cmd">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/johnreda13/">LinkedIn</a></li>
+          </ul>
+        </section>
+
+        <section class="section" id="profile" aria-labelledby="profile-title">
+          <header class="section__head">
+            <p class="section__num">01</p>
+            <h2 class="section__title" id="profile-title">Profile</h2>
+            <p class="section__note">Backend, mostly</p>
+          </header>
+
+          <div class="section__body prose">
+            <p>
+              I'm in my final year of Management Technology and Information Systems at Port Said University,
+              graduating in July 2027. The work I've done so far is on the server side: C++ console programs
+              that persist records to files, and a PHP and MySQL system for employee and department data.
+            </p>
+            <p>
+              What I like in that work is the part that has to hold: how a record is written and read back,
+              who is allowed to change it, and what the program does when the input is wrong. The bank
+              management system below is where that started, with authentication, roles and client records.
+            </p>
+            <p class="prose__aside">
+              I'm learning C#, .NET and ASP.NET Core now, with Entity Framework Core, SQL Server and REST
+              APIs, so the same problems move onto a stack that runs services rather than consoles.
+            </p>
+          </div>
+        </section>
+
+        <section class="section" id="practice" aria-labelledby="practice-title">
+          <header class="section__head">
+            <p class="section__num">02</p>
+            <h2 class="section__title" id="practice-title">Practice</h2>
+            <p class="section__note">No ratings, no bars</p>
+          </header>
+
+          <div class="section__body">
+            <p class="section__lede">
+              Four honest columns. What I've built with, what I'm learning now, what I work in, and what I
+              only know the shape of.
+            </p>
+
+            <table class="ledger">
+              <caption class="visually-hidden">Skills grouped by how well they are known</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <span class="ledger__key">Worked with</span>
+                    <span class="ledger__note">Built projects in these</span>
+                  </th>
+                  <td>C++, PHP, JavaScript, HTML, CSS, Python, MySQL, SQL, Git, GitHub</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="ledger__key">Learning now</span>
+                    <span class="ledger__note">Current study, not yet shipped</span>
+                  </th>
+                  <td>C#, .NET, ASP.NET Core, Entity Framework Core, SQL Server, REST APIs, software architecture</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="ledger__key">Tools</span>
+                    <span class="ledger__note">Day to day</span>
+                  </th>
+                  <td>Git, GitHub, Visual Studio, VS Code</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="ledger__key">Familiar</span>
+                    <span class="ledger__note">Used, no depth claimed</span>
+                  </th>
+                  <td>Bootstrap</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="projects" aria-labelledby="projects-title">
+          <header class="section__head">
+            <p class="section__num">03</p>
+            <h2 class="section__title" id="projects-title">Projects</h2>
+            <p class="section__note">Four, in order of scope</p>
+          </header>
+
+          <div class="section__body">
+            <p class="section__lede">
+              None of these are public yet, so nothing here links out and there are no screenshots. What
+              follows is what each program actually does.
+            </p>
+
+            <ol class="index-list">
+              <li class="project project--wide">
+                <div class="project__mark">
+                  <span class="project__num">01</span>
+                </div>
+                <div class="project__main">
+                  <h3 class="project__title">Bank Management System</h3>
+                  <p class="project__desc">
+                    A console banking application in C++ with file-based persistence, authentication and
+                    role-based access control. Clients, users and balances are stored to disk; deposits,
+                    withdrawals and record edits go through a permission check first.
+                  </p>
+                  <details class="detail">
+                    <summary>Detail</summary>
+                    <ul class="detail__list">
+                      <li>File-based persistence for clients, users and balances</li>
+                      <li>Username and password authentication with role-based permissions</li>
+                      <li>Client management to add, update, delete and search records</li>
+                      <li>Deposits, withdrawals and balance handling</li>
+                      <li>Object-oriented architecture with separated responsibilities</li>
+                    </ul>
+                  </details>
+                </div>
+                <div class="project__spec">
+                  <dl>
+                    <div><dt>Stack</dt><dd>C++, OOP</dd></div>
+                    <div><dt>Form</dt><dd>Console application</dd></div>
+                    <div><dt>Repo</dt><dd>Coming soon</dd></div>
+                  </dl>
+                </div>
+              </li>
+
+              <li class="project project--offset">
+                <div class="project__mark">
+                  <span class="project__num">02</span>
+                </div>
+                <div class="project__main">
+                  <h3 class="project__title">String and Date OOP Module</h3>
+                  <p class="project__desc">
+                    A reusable C++ library of String and Date classes, written from scratch to work out how
+                    encapsulation, constructors and static members behave when you build the type yourself
+                    instead of using the one in the standard library.
+                  </p>
+                  <details class="detail">
+                    <summary>Detail</summary>
+                    <ul class="detail__list">
+                      <li>String and Date classes written from scratch</li>
+                      <li>Encapsulation behind clear public interfaces</li>
+                      <li>Constructor and static-member patterns for shared behaviour</li>
+                      <li>Modular header-based design that other projects can reuse</li>
+                    </ul>
+                  </details>
+                </div>
+                <div class="project__spec">
+                  <dl>
+                    <div><dt>Stack</dt><dd>C++, OOP</dd></div>
+                    <div><dt>Form</dt><dd>Header-based library</dd></div>
+                    <div><dt>Repo</dt><dd>Coming soon</dd></div>
+                  </dl>
+                </div>
+              </li>
+
+              <li class="project project--rail">
+                <div class="project__mark">
+                  <span class="project__num">03</span>
+                </div>
+                <div class="project__spec">
+                  <dl>
+                    <div><dt>Stack</dt><dd>C++</dd></div>
+                    <div><dt>Form</dt><dd>Console game</dd></div>
+                    <div><dt>Repo</dt><dd>Coming soon</dd></div>
+                  </dl>
+                </div>
+                <div class="project__main">
+                  <h3 class="project__title">Math Quiz Game</h3>
+                  <p class="project__desc">
+                    An interactive console quiz. The player sets the number of questions, the difficulty and
+                    the operation; each round is generated at random, and structures and enums carry the
+                    settings through the program.
+                  </p>
+                  <details class="detail">
+                    <summary>Detail</summary>
+                    <ul class="detail__list">
+                      <li>Selectable difficulty levels and operation types</li>
+                      <li>Randomized question generation so each round differs</li>
+                      <li>Structures and enums model the quiz settings and questions</li>
+                      <li>Console flow that keeps the game readable and easy to extend</li>
+                    </ul>
+                  </details>
+                </div>
+              </li>
+
+              <li class="project project--band">
+                <div class="project__mark">
+                  <span class="project__num">04</span>
+                </div>
+                <div class="project__main">
+                  <h3 class="project__title">PHP Employee Management System</h3>
+                  <p class="project__desc">
+                    A PHP and MySQL application for employee and department records, with full CRUD
+                    operations, database connectivity and server-side validation before anything is stored.
+                  </p>
+                  <details class="detail">
+                    <summary>Detail</summary>
+                    <ul class="detail__list">
+                      <li>CRUD operations for employee and department records</li>
+                      <li>MySQL database connectivity and query handling</li>
+                      <li>Employee and department management in one interface</li>
+                      <li>Server-side validation before records are stored</li>
+                    </ul>
+                  </details>
+                </div>
+                <div class="project__spec project__spec--row">
+                  <dl>
+                    <div><dt>Stack</dt><dd>PHP, MySQL</dd></div>
+                    <div><dt>Form</dt><dd>Web application</dd></div>
+                    <div><dt>Repo</dt><dd>Coming soon</dd></div>
+                  </dl>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section" id="experience" aria-labelledby="experience-title">
+          <header class="section__head">
+            <p class="section__num">04</p>
+            <h2 class="section__title" id="experience-title">Experience</h2>
+            <p class="section__note">Title, employer, month</p>
+          </header>
+
+          <div class="section__body">
+            <p class="section__lede">
+              Titles and months only. The internships ran one month each, in that order.
+            </p>
+
+            <ol class="record">
+              <li class="record__row">
+                <p class="record__role">Summer Internship</p>
+                <p class="record__org">Banque Misr</p>
+                <p class="record__kind">Internship</p>
+                <p class="record__date">Sep 2026</p>
+              </li>
+              <li class="record__row">
+                <p class="record__role">Summer Internship</p>
+                <p class="record__org">EGBANK</p>
+                <p class="record__kind">Internship</p>
+                <p class="record__date">Aug 2026</p>
+              </li>
+              <li class="record__row">
+                <p class="record__role">Summer Internship</p>
+                <p class="record__org">CIB</p>
+                <p class="record__kind">Internship</p>
+                <p class="record__date">Jul 2026</p>
+              </li>
+              <li class="record__row">
+                <p class="record__role">Organizer</p>
+                <p class="record__org">Ministry of Youth and Sports (EYE)</p>
+                <p class="record__kind">Volunteering</p>
+                <p class="record__date">Jul 2025 to present</p>
+              </li>
+              <li class="record__row">
+                <p class="record__role">Public Relations</p>
+                <p class="record__org">DYS</p>
+                <p class="record__kind">Volunteering</p>
+                <p class="record__date">May to Jul 2025</p>
+              </li>
+              <li class="record__row">
+                <p class="record__role">Security Operations Manager</p>
+                <p class="record__org">6 of October</p>
+                <p class="record__kind">Work</p>
+                <p class="record__date">Jul to Oct 2024</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section" id="education" aria-labelledby="education-title">
+          <header class="section__head">
+            <p class="section__num">05</p>
+            <h2 class="section__title" id="education-title">Education</h2>
+            <p class="section__note">And certificates</p>
+          </header>
+
+          <div class="section__body">
+            <div class="degree">
+              <div>
+                <h3 class="degree__name">BSc Management Technology and Information Systems</h3>
+                <p class="degree__school">Port Said University</p>
+              </div>
+              <dl class="degree__spec">
+                <div><dt>Period</dt><dd>Oct 2023 to Jul 2027, expected</dd></div>
+                <div><dt>GPA</dt><dd>3.33 / 4.00</dd></div>
+              </dl>
+            </div>
+
+            <h3 class="subhead">Certifications, completed</h3>
+            <ol class="certs">
+              <li class="certs__row">
+                <span class="certs__title">Full Stack Web Development using PHP</span>
+                <span class="certs__issuer">NTI, supported by ITIDA</span>
+                <span class="certs__date">Aug to Sep 2026</span>
+              </li>
+              <li class="certs__row">
+                <span class="certs__title">Aspire Leaders Program, Cohort 3</span>
+                <span class="certs__issuer">Aspire Institute</span>
+                <span class="certs__date">2026</span>
+              </li>
+              <li class="certs__row">
+                <span class="certs__title">Software Engineering Intensive Track</span>
+                <span class="certs__issuer">Programming Advices</span>
+                <span class="certs__date">Completed</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+          <header class="section__head">
+            <p class="section__num">06</p>
+            <h2 class="section__title" id="contact-title">Contact</h2>
+            <p class="section__note">Email is the reliable route</p>
+          </header>
+
+          <div class="section__body">
+            <p class="section__lede">
+              The form below opens your own mail client with the message already written. Nothing is sent
+              from this page, and nothing is stored.
+            </p>
+
+            <div class="contact">
+              <form class="compose" data-compose novalidate>
+                <div class="field">
+                  <label for="from">Your name</label>
+                  <input id="from" name="from" type="text" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="subject">Subject</label>
+                  <input id="subject" name="subject" type="text" value="From your site" required />
+                </div>
+                <div class="field field--wide">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" rows="4" required></textarea>
+                </div>
+                <div class="compose__actions">
+                  <button class="button" type="submit">Open in mail client</button>
+                  <p class="compose__status" role="status" aria-live="polite" data-status></p>
+                </div>
+              </form>
+
+              <div class="direct">
+                <p class="direct__label">Or write directly</p>
+                <a class="direct__mail" href="mailto:johnredap@gmail.com">johnredap@gmail.com</a>
+                <button class="copy" type="button" data-copy="johnredap@gmail.com">Copy address</button>
+                <dl class="direct__links">
+                  <div><dt>CV</dt><dd><a href="/John_Reda_Milad_CV.pdf" download>PDF, one page</a></dd></div>
+                  <div><dt>GitHub</dt><dd><a href="https://github.com/johnredap-cmd">johnredap-cmd</a></dd></div>
+                  <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/johnreda13/">johnreda13</a></dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="colophon">
+          <p class="colophon__rule"></p>
+          <div class="colophon__body">
+            <p>
+              Set in Archivo, Newsreader and IBM Plex Mono. Hand-written CSS, no framework, no template.
+              Built with Vite and TypeScript, served by GitHub Pages.
+            </p>
+            <p class="colophon__meta">John Reda Milad, 2026</p>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+    <link rel="stylesheet" href="/src/main.css" />
   </body>
 </html>

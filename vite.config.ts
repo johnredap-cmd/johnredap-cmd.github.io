@@ -1,13 +1,11 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vite';
 
-// User pages site (https://johnredap-cmd.github.io) is served from the domain root.
 export default defineConfig({
+  // User site on github.io, served from the domain root.
   base: '/',
-  plugins: [react(), tailwindcss()],
   build: {
-    outDir: 'dist',
-    sourcemap: false,
+    target: 'es2022',
+    assetsDir: 'assets',
+    cssMinify: true,
   },
-})
+});
